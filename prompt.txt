@@ -1,0 +1,78 @@
+Build a complete, production-ready native Android application that embeds and runs a Node.js WhatsApp Baileys engine directly on the user's device, with zero external server, zero terminal, and zero cloud dependency. Follow every requirement below strictly.
+
+1. REFERENCE REPOSITORIES
+- Pairing and login behavior reference: https://github.com/frsaske/Sasuke-paring-ssyytem
+- Bot logic and "fuckonceview" view-once capture behavior reference: https://github.com/frsaske/Thisview-once-oatchef
+
+2. VISUAL IDENTITY, THEME, AND ANIMATION RULES
+- Design style: Pure monochrome minimalism with subtle frosted glassmorphism, inspired by clean native Android utility apps such as YTDLnis, Termux, Kimi Store, and One Downloader.
+- Strict color palette: ONLY use shades of Black, Dark Black, Light Black, White, Fade White, and Warm White.
+- Strict anti-AI-slop rules: Do NOT use colorful gradients, neon accents, purple/cyan hues, decorative dashes in UI copy, placeholder metrics, or cluttered layouts.
+- Components: Clean rounded buttons, crisp frosted glass cards with thin subtle white borders, clear typography hierarchy, real live values everywhere, proper empty states, and real fallback error messages whenever anything fails.
+- Layout quality: Zero overlapping text, icons, or thumbnails on any screen size.
+- Transitions: Every button press, card tap, modal open/close, and page switch must use a smooth fade animation.
+
+3. ON-DEVICE NODE.JS ENGINE AND BACKGROUND EXECUTION
+- Embed a real Node.js runtime directly inside the Android app so all Baileys JavaScript code runs locally inside the app without any terminal or external computer.
+- Run the Node.js engine inside a persistent Android foreground service so it starts automatically whenever the app opens and keeps running reliably in the background.
+- On first startup after pairing, request the required Android permissions clearly: background execution / battery optimization exemption, storage/media save permissions, and notification permission.
+- Show a live persistent notification displaying the current engine state and instant live notifications whenever new view-once media or important captures arrive.
+- Keep all session files, media cache, and user data locally on the phone. Do not bundle unused bot commands; include only pairing/session management, Fuck View Once, Status saver, and Profile Picture downloader.
+
+4. AUTHENTICATION AND PAIRING FLOW
+- Phase note: Leave Google / Firebase Login OUT for now. Keep the startup flow clean so Google Login can be added later only when requested.
+- First-time / logged-out screen (Number Pairing & Session Restore):
+  - Plain, minimal monochrome layout with the app logo at the top.
+  - Country code selector dropdown with India (+91) selected by default and nearby/common countries listed cleanly.
+  - 10-digit phone number input field with clear validation.
+  - Rounded "Generate Pairing Code" button: triggers the embedded Baileys engine to generate an Android-linked pairing code and displays the code prominently below with one-tap copy.
+  - Automatic completion: as soon as the user enters the code in WhatsApp and the device links (configured as an Android companion device), automatically save creds.json to app internal storage, start the engine, and fade-transition to the Home screen.
+  - Second login option on the same screen: "Connect with creds.json" rounded button that opens the Android file picker to choose an existing creds.json file, validates it, saves it, starts the engine, and redirects to Home (or shows a clear real error card if the file is invalid or connection fails).
+
+5. HOME SCREEN AND NAVIGATION
+- Bottom navigation bar with only 2 tabs: "Home" and "Settings" (monochrome icons and labels, smooth fade switching).
+- Top Home header card (frosted glass): Displays the connected WhatsApp account's profile picture, display name, phone number, and WhatsApp status/bio loaded from the paired account.
+- Live Engine Status bar right below the profile card: displays real-time state ("Starting", "Running", or "Stopped") with a clean start/restart action if stopped. Automatically starts when the app opens.
+- Below the status bar, show 3 clean frosted glass feature cards:
+  1. Fuck View Once
+  2. Status
+  3. Profile Pics
+
+6. FEATURE 1: "FUCK VIEW ONCE" PAGE
+- Use the exact title "Fuck View Once" on the Home card, page header, and notifications everywhere in the app.
+- Capture engine behavior (matching the "fuckonceview" system from the bot repository):
+  - Automatically capture and save every unopened view-once photo, video, and audio/voice note delivered to the linked WhatsApp account in real time, including pending unopened items synced on startup/reconnect.
+  - Also support replying to a view-once message in WhatsApp to capture and save it again whenever needed.
+- Page UI:
+  - Clean 3-column horizontal gallery grid (3 items per row) showing all captured photos, videos, and voice notes/audios.
+  - Each tile shows a small preview thumbnail (or clean audio/voice-note card with duration), capture date and time, and a quick download icon button.
+  - Tapping any tile opens a full-screen viewer/player with smooth left-and-right swipe to browse next and previous items, pinch-to-zoom for photos, and smooth built-in playback controls for videos and voice notes/audios.
+  - Watermark on save: when saving a view-once photo or video to device storage, stamp a clean subtle "sasuke" watermark at the bottom of the saved media.
+
+7. FEATURE 2: "STATUS" PAGE
+- Fetches all available WhatsApp statuses from contacts via the connected engine.
+- Displays them in a clean gallery layout grouped/labeled with each contact's display name, phone number, and status preview thumbnails (cleanly handling multiple statuses per contact without overlap).
+- Each status item has a direct Download button plus tap-to-view full-screen preview and video/image playback.
+
+8. FEATURE 3: "PROFILE PICS" PAGE
+- Displays WhatsApp contacts/chats cleanly with each user's name, phone number, profile picture preview, and a direct Download button.
+- Handle missing or privacy-hidden profile pictures gracefully with a clean monochrome fallback avatar and disabled/error state instead of crashing.
+
+9. SETTINGS PAGE
+- Top Storage & Usage Glass Card: Displays real live counts and sizes for total captured/cached files, app storage space used, and engine data/network usage.
+- About App Card: On tap, slides up a smooth half-screen bottom sheet with a clean About card containing this exact enhanced message (no dashes):
+  "This app is developed by Sasuke. With this app, you can run your WhatsApp companion engine directly on your phone and save view once photos, videos, and voice notes straight to your device. All your session and media data stays privately on your phone."
+- Download creds.json Button: Exports the active creds.json directly into the device Downloads folder and shows a real confirmation path or error alert.
+- Clear App Files Button: Deletes all cached/internal files stored inside the app workspace without deleting anything already saved to the phone Gallery or Downloads folder, and updates the storage counters immediately to zero.
+- Engine Errors Card (placed second to last): Opens a dedicated Engine Errors screen showing live captured startup or runtime error logs whenever the Node.js engine fails or stops, with a one-tap Copy Error button.
+- Log Out Button (at the bottom): Stops the background engine cleanly, removes stored session credentials, clears active session state, and fades back to the Pairing screen.
+
+10. BUILT-IN APP EXPIRY GATE (2027 DEFAULT)
+- Include a built-in expiry check evaluated on app launch.
+- Store the expiry date in a single plain, human-readable string literal formatted exactly as:
+  "expire on dd/mm/yyyy" (default value set 1 year ahead in 2027, for example "expire on 28/12/2027").
+- Make sure this string appears cleanly in the app strings/code so searching for "expire" in MT Manager immediately reveals "expire on dd/mm/yyyy" and editing that date updates the built-in expiry behavior automatically.
+- When expired, block entry and fade to a dedicated App Expired screen with a pure black background, centered app logo, a glass card reading "Download the latest version", and an Instagram contact card showing "@fssaske" with an Instagram icon (tap to copy or open Instagram).
+
+11. OUTPUT EXPECTATION FOR THE NEXT AI
+- Using the requirements above, organize a complete step-by-step build specification covering project structure, embedded Node.js bridge, background foreground service, every screen, every button/action, storage/watermark handling, error logging, and expiry logic, ready to build into a clean, stable Android APK.
